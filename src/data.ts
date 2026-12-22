@@ -495,6 +495,7 @@ export type CertificateItem = {
   accent: string;
   verifyUrl: string;
   pdf: string;
+  image: string;
 };
 
 export const CERTIFICATES: CertificateItem[] = [
@@ -509,6 +510,7 @@ export const CERTIFICATES: CertificateItem[] = [
     accent: "#47c5fb",
     verifyUrl: "https://ude.my/UC-1bb8b440-62fc-4210-82ab-516f5dfe3a2e",
     pdf: "certificates/UC-1bb8b440-62fc-4210-82ab-516f5dfe3a2e.pdf",
+    image: "optimized/cert-flutter-complete.webp",
   },
   {
     id: "UC-dc63d372-7ca4-4739-bc69-fd5d1203ebb1",
@@ -521,6 +523,7 @@ export const CERTIFICATES: CertificateItem[] = [
     accent: "#8b5cf6",
     verifyUrl: "https://ude.my/UC-dc63d372-7ca4-4739-bc69-fd5d1203ebb1",
     pdf: "certificates/UC-dc63d372-7ca4-4739-bc69-fd5d1203ebb1.pdf",
+    image: "optimized/cert-bloc-mvvm.webp",
   },
   {
     id: "UC-37f23f61-26a6-4c4c-ad0f-4c0e41e64747",
@@ -533,6 +536,7 @@ export const CERTIFICATES: CertificateItem[] = [
     accent: "#ec4899",
     verifyUrl: "https://ude.my/UC-37f23f61-26a6-4c4c-ad0f-4c0e41e64747",
     pdf: "certificates/UC-37f23f61-26a6-4c4c-ad0f-4c0e41e64747.pdf",
+    image: "optimized/cert-responsive-ui.webp",
   },
   {
     id: "UC-cc3b1997-be5f-4ca5-9b3d-21171d7e1de0",
@@ -545,6 +549,7 @@ export const CERTIFICATES: CertificateItem[] = [
     accent: "#22c55e",
     verifyUrl: "https://ude.my/UC-cc3b1997-be5f-4ca5-9b3d-21171d7e1de0",
     pdf: "certificates/UC-cc3b1997-be5f-4ca5-9b3d-21171d7e1de0.pdf",
+    image: "optimized/cert-google-maps.webp",
   },
   {
     id: "UC-327b8274-a8be-4f24-8658-1065a5937599",
@@ -557,5 +562,6 @@ export const CERTIFICATES: CertificateItem[] = [
     accent: "#f59e0b",
     verifyUrl: "https://ude.my/UC-327b8274-a8be-4f24-8658-1065a5937599",
     pdf: "certificates/UC-327b8274-a8be-4f24-8658-1065a5937599.pdf",
+    image: "optimized/cert-payments.webp",
   },
 ];

@@ -1,4 +1,4 @@
-const CACHE_NAME = "nader-portfolio-v1";
+const CACHE_NAME = "nader-portfolio-v2";
 const PRECACHE_URLS = [
   "./optimized/me-cutout.webp",
   "./optimized/thimar-home.webp",
@@ -16,6 +16,11 @@ const PRECACHE_URLS = [
   "./optimized/avon-home.webp",
   "./optimized/avon-cart.webp",
   "./optimized/avon-profile.webp",
+  "./optimized/cert-flutter-complete.webp",
+  "./optimized/cert-bloc-mvvm.webp",
+  "./optimized/cert-responsive-ui.webp",
+  "./optimized/cert-google-maps.webp",
+  "./optimized/cert-payments.webp",
 ];
 
 self.addEventListener("install", (event) => {

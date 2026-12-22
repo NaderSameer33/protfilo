@@ -9,115 +9,71 @@ import { lockScroll, prefersReducedMotion } from "../lib/scroll";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-function UdemyMark() {
-  return (
-    <span className="cert-issuer">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-        <path
-          d="M12 3 6.5 6.2v2.4L12 5.4l5.5 3.2V6.2L12 3Z"
-          fill="#a435f0"
-        />
-        <path
-          d="M7 9.8v4.6a5 5 0 0 0 10 0V9.8h-2.5v4.4a2.5 2.5 0 0 1-5 0V9.8H7Z"
-          fill="#f8fafc"
-        />
-      </svg>
-      <span>Udemy</span>
-    </span>
-  );
-}
-
-function CertCard({
+function CertSlideCard({
   cert,
   index,
+  duplicate = false,
   onOpen,
 }: {
   cert: CertificateItem;
   index: number;
+  duplicate?: boolean;
   onOpen: (idx: number) => void;
 }) {
-  const handleMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-    el.style.transform = `perspective(950px) rotateX(${((0.5 - py) * 10).toFixed(2)}deg) rotateY(${((px - 0.5) * 11).toFixed(2)}deg) translateY(-4px)`;
-  };
-
-  const handleLeave = (e: React.PointerEvent<HTMLElement>) => {
-    e.currentTarget.style.transform = "";
-  };
-
   return (
     <article
-      className="cert-card"
+      className="cert-slide-card"
       style={{ "--cert-accent": cert.accent } as React.CSSProperties}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
       onClick={() => onOpen(index)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onOpen(index);
-        }
-      }}
-      data-cursor="VIEW CERT"
+      role={duplicate ? undefined : "button"}
+      tabIndex={duplicate ? -1 : 0}
+      aria-label={duplicate ? undefined : `Preview certificate: ${cert.title}`}
+      onKeyDown={
+        duplicate
+          ? undefined
+          : (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onOpen(index);
+              }
+            }
+      }
+      data-cursor="ZOOM CERT"
     >
-      <div className="cert-foil" aria-hidden="true" />
-      <div className="cert-ribbon" aria-hidden="true" />
+      <div className="cert-slide-accent" aria-hidden="true" />
 
-      <div className="cert-top">
-        <UdemyMark />
-        <span className="cert-topic">{cert.topic}</span>
-      </div>
-
-      <h3 className="cert-title">{cert.title}</h3>
-
-      <p className="cert-instructor">
-        Instructor · <strong>{cert.instructor}</strong>
-      </p>
-
-      <div className="cert-meta">
-        <span className="cert-pill">{cert.hours}</span>
-        <span className="cert-pill">{cert.date}</span>
-        <span className="cert-verified">
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-            <path
-              d="m3.5 8.2 3 3 6-6.2"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          Verified
+      <div className="cert-img-frame">
+        <img
+          src={img(cert.image)}
+          alt={cert.title}
+          width={960}
+          height={714}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+        <span className="cert-zoom-badge" aria-hidden="true">
+          Zoom ↗
         </span>
       </div>
 
-      <div className="cert-id">{cert.id}</div>
-
-      <div className="cert-actions" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="cert-btn cert-btn-primary"
-          onClick={() => onOpen(index)}
-        >
-          View PDF
-        </button>
-        <a
-          href={cert.verifyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="cert-btn cert-btn-ghost"
-        >
-          Verify ↗
-        </a>
+      <div className="cert-caption">
+        <h3 className="cert-caption-title">{cert.title}</h3>
+        <div className="cert-caption-meta">
+          <span>
+            {cert.issuer} · {cert.hours} · {cert.date}
+          </span>
+          <a
+            href={cert.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cert-verify-link"
+            tabIndex={duplicate ? -1 : 0}
+            onClick={(e) => e.stopPropagation()}
+          >
+            Verify ↗
+          </a>
+        </div>
       </div>
     </article>
   );
@@ -126,21 +82,20 @@ function CertCard({
 export default function Certificates() {
   const root = useRef<HTMLElement>(null);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
 
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.from(".cert-card", {
-        y: 36,
-        rotateX: 8,
+      gsap.from(".cert-marquee", {
+        y: 28,
         autoAlpha: 0,
-        duration: 0.78,
-        stagger: 0.09,
+        duration: 0.75,
         ease: "power3.out",
         clearProps: "transform",
         scrollTrigger: {
-          trigger: ".cert-grid",
-          start: "top 85%",
+          trigger: ".cert-marquee",
+          start: "top 86%",
           once: true,
         },
       });
@@ -172,6 +127,7 @@ export default function Certificates() {
   }, [selectedIdx]);
 
   const activeCert = selectedIdx !== null ? CERTIFICATES[selectedIdx] : null;
+  const isTrackPaused = paused || selectedIdx !== null;
 
   return (
     <section className="section" id="certificates" ref={root}>
@@ -184,29 +140,56 @@ export default function Certificates() {
             </h2>
             <p className="sec-sub">
               Official Udemy credentials covering Flutter, Dart, Bloc/MVVM architecture,
-              Responsive UI, Google Maps and payment gateways.
+              Responsive UI, Google Maps and payment gateways. Hover to pause or click any
+              certificate to inspect.
             </p>
           </div>
 
-          <div className="cert-summary">
-            <span className="dot" />
-            <span>5 Certificates · 102.5+ Hours · Udemy</span>
+          <div className="cert-controls">
+            <div className="cert-summary">
+              <span className="dot" />
+              <span>5 Certificates · 102.5+ Hours · Udemy</span>
+            </div>
+            <button
+              type="button"
+              className="cert-toggle-btn"
+              onClick={() => setPaused((prev) => !prev)}
+              aria-pressed={paused}
+              aria-label={paused ? "Resume certificate reel" : "Pause certificate reel"}
+            >
+              {paused ? "▶ Play" : "❚❚ Pause"}
+            </button>
           </div>
         </div>
 
-        <div className="cert-grid">
-          {CERTIFICATES.map((cert, idx) => (
-            <CertCard
-              key={cert.id}
-              cert={cert}
-              index={idx}
-              onOpen={(i) => setSelectedIdx(i)}
-            />
-          ))}
+        <div className="cert-marquee">
+          <div className={`cert-track${isTrackPaused ? " is-paused" : ""}`}>
+            <div className="cert-group">
+              {CERTIFICATES.map((cert, idx) => (
+                <CertSlideCard
+                  key={`a-${cert.id}`}
+                  cert={cert}
+                  index={idx}
+                  onOpen={(i) => setSelectedIdx(i)}
+                />
+              ))}
+            </div>
+            <div className="cert-group" aria-hidden="true" data-duplicate="true">
+              {CERTIFICATES.map((cert, idx) => (
+                <CertSlideCard
+                  key={`b-${cert.id}`}
+                  cert={cert}
+                  index={idx}
+                  duplicate
+                  onOpen={(i) => setSelectedIdx(i)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Certificate PDF Preview Modal */}
+      {/* High-Resolution Certificate Preview Modal */}
       <AnimatePresence>
         {activeCert && selectedIdx !== null && (
           <motion.div
@@ -282,11 +265,13 @@ export default function Certificates() {
                 </div>
               </div>
 
-              <div className="cert-modal-frame">
-                <iframe
+              <div className="cert-modal-img-wrap">
+                <img
                   key={activeCert.id}
-                  src={`${img(activeCert.pdf)}#toolbar=0&view=FitH`}
-                  title={activeCert.title}
+                  src={img(activeCert.image)}
+                  alt={activeCert.title}
+                  width={960}
+                  height={714}
                 />
               </div>
             </motion.div>
