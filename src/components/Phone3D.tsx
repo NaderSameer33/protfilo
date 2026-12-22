@@ -103,7 +103,8 @@ export default function Phone3D({
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const isMobile = window.innerWidth < 768;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
@@ -136,14 +137,16 @@ export default function Phone3D({
     const fillLight = new THREE.AmbientLight(0xffffff, 0.62);
     scene.add(fillLight);
 
-    // Shared geometries & materials for all 3 phones
+    // Shared geometries & materials for all 3 phones (lighter segments on mobile)
+    const curveSegs = isMobile ? 14 : 22;
+    const bevelSegs = isMobile ? 3 : 5;
     const bodyGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(1.36, 2.82, 0.23), {
       depth: 0.1,
       bevelEnabled: true,
       bevelThickness: 0.032,
       bevelSize: 0.028,
-      bevelSegments: 5,
-      curveSegments: 22,
+      bevelSegments: bevelSegs,
+      curveSegments: curveSegs,
     });
     bodyGeo.center();
 
@@ -158,7 +161,7 @@ export default function Phone3D({
     const bezelGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(1.28, 2.74, 0.19), {
       depth: 0.012,
       bevelEnabled: false,
-      curveSegments: 22,
+      curveSegments: curveSegs,
     });
     bezelGeo.center();
     const bezelMat = new THREE.MeshBasicMaterial({ color: 0x05070c });

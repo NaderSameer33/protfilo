@@ -57,8 +57,7 @@ export default function SkillOrbit() {
           const front = depth > 0;
           node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.66 + 0.4 * k).toFixed(3)})`;
           node.style.zIndex = front ? "30" : "4";
-          node.style.opacity = (front ? 1 : 0.35 + 0.6 * k).toFixed(2);
-          node.style.filter = front ? "none" : `blur(${((1 - k) * 1.8).toFixed(2)}px)`;
+          node.style.opacity = (front ? 1 : 0.32 + 0.56 * k).toFixed(2);
         });
       });
     };
@@ -134,7 +133,15 @@ export default function SkillOrbit() {
         {ORBIT_OUTER.map((s, i) => chip(s, i, false, outerNodes))}
 
         <div className="portrait-cutout" ref={portrait}>
-          <img src={img(PROFILE.photo)} alt={`${PROFILE.name}, ${PROFILE.role}`} />
+          <img
+            src={img(PROFILE.photo)}
+            alt={`${PROFILE.name}, ${PROFILE.role}`}
+            width={382}
+            height={900}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
       </div>
     </div>

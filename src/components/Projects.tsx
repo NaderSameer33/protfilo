@@ -13,6 +13,7 @@ function ProjectHorizontalCard({
   index,
   total,
   isActive,
+  mountWebGL,
   direction,
   timerKey,
   timerPaused,
@@ -22,6 +23,7 @@ function ProjectHorizontalCard({
   index: number;
   total: number;
   isActive: boolean;
+  mountWebGL: boolean;
   direction: 1 | -1;
   timerKey: string;
   timerPaused: boolean;
@@ -70,15 +72,34 @@ function ProjectHorizontalCard({
           {project.watermark}
         </span>
 
-        <Phone3D
-          screens={encodedScreens}
-          accent={project.accent}
-          title={project.title}
-          activeIdx={1}
-          isActive={isActive}
-          direction={direction}
-          onInspect={(idx) => onInspect(project, idx)}
-        />
+        {mountWebGL ? (
+          <Phone3D
+            screens={encodedScreens}
+            accent={project.accent}
+            title={project.title}
+            activeIdx={1}
+            isActive={isActive}
+            direction={direction}
+            onInspect={(idx) => onInspect(project, idx)}
+          />
+        ) : (
+          <div className="phone3d-trio-fallback" aria-hidden="true">
+            {encodedScreens.slice(0, 3).map((scr, idx) => (
+              <button
+                key={scr.src}
+                type="button"
+                className={`phone3d-fb-item slot-${idx}`}
+                onClick={() => onInspect(project, idx)}
+                tabIndex={-1}
+              >
+                <div className="phone3d-fallback-inner">
+                  <div className="phone3d-fallback-island" />
+                  <img src={scr.src} alt={`${project.title} ${scr.label}`} loading="lazy" decoding="async" />
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="proj-screen-pills" role="group" aria-label={`${project.title} screens`}>
           {project.screens.map((scr, idx) => (
@@ -158,13 +179,42 @@ export default function Projects() {
   const [direction, setDirection] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [nearView, setNearView] = useState(false);
   const [lightbox, setLightbox] = useState<{ project: Project; idx: number } | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const touchStartX = useRef<number | null>(null);
 
   const visible = useMemo(
     () => (filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
     [filter]
   );
+
+  // Only mount the single active WebGL Phone3D context when #projects is near viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setNearView(entries.some((entry) => entry.isIntersecting));
+      },
+      { rootMargin: "320px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Preload active & next project screenshots into browser memory for instant switching
+  useEffect(() => {
+    if (!visible.length) return;
+    const indices = [activeIdx, (activeIdx + 1) % visible.length];
+    indices.forEach((idx) => {
+      visible[idx]?.screens.forEach((scr) => {
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = img(scr.src);
+      });
+    });
+  }, [activeIdx, visible]);
 
   // Reset to first card when filter changes
   useEffect(() => {
@@ -243,7 +293,7 @@ export default function Projects() {
   const progressScale = visible.length > 0 ? (activeIdx + 1) / visible.length : 1;
 
   return (
-    <section className="section proj-section" id="projects">
+    <section className="section proj-section" id="projects" ref={sectionRef}>
       <div className="container">
         <div className="proj-header-wrap">
           <div className="proj-head">
@@ -357,6 +407,7 @@ export default function Projects() {
                     index={i}
                     total={visible.length}
                     isActive={i === activeIdx}
+                    mountWebGL={nearView && i === activeIdx}
                     direction={direction}
                     timerKey={`${filter}-${project.id}-${activeIdx}`}
                     timerPaused={paused || hovered || Boolean(lightbox)}

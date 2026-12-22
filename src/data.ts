@@ -29,7 +29,7 @@ export const PROFILE = {
   whatsapp: "https://wa.me/201280410172",
   github: "https://github.com/NaderSameer33",
   linkedin: "https://linkedin.com/in/nader-sameer",
-  photo: "me/cutout.png",
+  photo: "optimized/me-cutout.webp",
 };
 
 export const STATS = [
@@ -115,9 +115,9 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Flutter", "Cubit", "REST API", "Hive", "SharedPreferences", "Google Maps", "Payments"],
     screens: [
-      { src: "sala thimar/caregory_products.png", label: "Categories" },
-      { src: "sala thimar/home.png", label: "Home" },
-      { src: "sala thimar/my_account.png", label: "Account" },
+      { src: "optimized/thimar-categories.webp", label: "Categories" },
+      { src: "optimized/thimar-home.webp", label: "Home" },
+      { src: "optimized/thimar-account.webp", label: "Account" },
     ],
     github: "https://github.com/NaderSameer33/Sala_Thi3ar",
     store: "https://play.google.com/store",
@@ -141,9 +141,9 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Flutter", "Bloc / Cubit", "Clean Architecture", "Dio", "Socket.IO", "GetIt", "GoRouter"],
     screens: [
-      { src: "Eurak/Teachver_Home.png", label: "Teacher" },
-      { src: "Eurak/Student_Home.png", label: "Student" },
-      { src: "Eurak/Splash Screen.png", label: "Splash" },
+      { src: "optimized/euraka-teacher.webp", label: "Teacher" },
+      { src: "optimized/euraka-student.webp", label: "Student" },
+      { src: "optimized/euraka-splash.webp", label: "Splash" },
     ],
     github: "https://github.com/NaderSameer33/Euraka",
   },
@@ -166,9 +166,9 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Flutter", "Cubit", "Clean Architecture", "Gemini API", "Firebase", "Local Notifications"],
     screens: [
-      { src: "Etmaen/Doctor Info.png", label: "Doctor" },
-      { src: "Etmaen/Home (1).png", label: "Home" },
-      { src: "Etmaen/splash.png", label: "Splash" },
+      { src: "optimized/etmaen-doctor.webp", label: "Doctor" },
+      { src: "optimized/etmaen-home.webp", label: "Home" },
+      { src: "optimized/etmaen-splash.webp", label: "Splash" },
     ],
     github: "https://github.com/NaderSameer33/Etmaen",
   },
@@ -191,9 +191,9 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Flutter", "Cubit", "Clean Architecture", "Firebase", "Hive", "Secure Storage"],
     screens: [
-      { src: "waheed hassan/كل المنتجات.jpg", label: "Products" },
-      { src: "waheed hassan/الرئيسية.png", label: "Home" },
-      { src: "waheed hassan/Splash.png", label: "Splash" },
+      { src: "optimized/waheed-products.webp", label: "Products" },
+      { src: "optimized/waheed-home.webp", label: "Home" },
+      { src: "optimized/waheed-splash.webp", label: "Splash" },
     ],
     github: "https://github.com/NaderSameer33/waheed",
   },
@@ -216,9 +216,9 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Flutter", "Dio", "Google Maps", "Geolocator", "Skeletonizer", "Lottie"],
     screens: [
-      { src: "avon/cart.png", label: "Cart" },
-      { src: "avon/home.png", label: "Home" },
-      { src: "avon/profile.png", label: "Profile" },
+      { src: "optimized/avon-cart.webp", label: "Cart" },
+      { src: "optimized/avon-home.webp", label: "Home" },
+      { src: "optimized/avon-profile.webp", label: "Profile" },
     ],
     github: "https://github.com/NaderSameer33/cosmetics",
   },

@@ -1,13 +1,19 @@
+import { lazy, Suspense } from "react";
 import { useLenis } from "./lib/scroll";
 import Background from "./components/Background";
 import Cursor from "./components/Cursor";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
-import Contact from "./components/Contact";
+
+const Projects = lazy(() => import("./components/Projects"));
+const Skills = lazy(() => import("./components/Skills"));
+const Experience = lazy(() => import("./components/Experience"));
+const Contact = lazy(() => import("./components/Contact"));
+
+function SectionFallback() {
+  return <div className="section-fallback" aria-hidden="true" />;
+}
 
 export default function App() {
   useLenis();
@@ -20,11 +26,19 @@ export default function App() {
       <main>
         <Hero />
         <Marquee />
-        <Projects />
-        <Skills />
-        <Experience />
+        <Suspense fallback={<SectionFallback />}>
+          <Projects />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <Skills />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <Experience />
+        </Suspense>
       </main>
-      <Contact />
+      <Suspense fallback={<SectionFallback />}>
+        <Contact />
+      </Suspense>
     </>
   );
 }

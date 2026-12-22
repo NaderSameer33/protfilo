@@ -109,36 +109,53 @@ footer {
 .bg-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(115px);
-  opacity: 0.45;
+  opacity: 0.55;
+  will-change: transform;
   animation: orbFloat 18s ease-in-out infinite alternate;
 }
 
 .bg-orb.a {
-  width: 540px;
-  height: 540px;
-  top: -160px;
-  left: 10%;
-  background: radial-gradient(circle, rgba(71, 197, 251, 0.38), transparent 70%);
+  width: 720px;
+  height: 720px;
+  top: -220px;
+  left: 4%;
+  background: radial-gradient(circle, rgba(71, 197, 251, 0.24) 0%, rgba(71, 197, 251, 0.06) 42%, transparent 72%);
 }
 
 .bg-orb.b {
-  width: 520px;
-  height: 520px;
-  top: 28%;
-  right: -120px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.32), transparent 70%);
+  width: 700px;
+  height: 700px;
+  top: 24%;
+  right: -180px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.05) 42%, transparent 72%);
   animation-duration: 22s;
   animation-direction: alternate-reverse;
 }
 
 .bg-orb.c {
-  width: 480px;
-  height: 480px;
-  bottom: -140px;
-  left: 25%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+  width: 640px;
+  height: 640px;
+  bottom: -200px;
+  left: 18%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.04) 44%, transparent 72%);
   animation-duration: 26s;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .bg-orb {
+    animation: none;
+  }
+}
+
+.section-fallback {
+  min-height: 360px;
+}
+
+#skills,
+#experience,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
 }
 
 @keyframes orbFloat {

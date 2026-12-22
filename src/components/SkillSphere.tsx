@@ -180,7 +180,8 @@ export default function SkillSphere({
           alpha: true,
           powerPreference: "high-performance",
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const dprCap = window.innerWidth < 768 ? 1.5 : 2;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
         renderer.setSize(size, size);
         renderer.setClearColor(0x000000, 0);
         canvasHost.appendChild(renderer.domElement);
@@ -395,12 +396,10 @@ export default function SkillSphere({
         const depth01 = (z2 + 1) / 2; // 0 = far back, 1 = front center
         const scale = 0.56 + 0.58 * depth01;
         const opacity = 0.28 + 0.72 * depth01;
-        const blur = z2 < -0.15 ? ((-z2 - 0.15) * 2.2).toFixed(2) : "0";
         const zIndex = z2 > 0 ? Math.round(20 + z2 * 20) : Math.round(4 + depth01 * 6);
 
         node.style.transform = `translate3d(${(x1 * radius).toFixed(1)}px, ${(y2 * radius).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         node.style.opacity = opacity.toFixed(2);
-        node.style.filter = blur === "0" ? "none" : `blur(${blur}px)`;
         node.style.zIndex = String(zIndex);
       }
     };
