@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Magnetic from "./Magnetic";
 import { PROFILE } from "../data";
+import { img } from "../lib/img";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -57,6 +58,14 @@ export default function Contact() {
             </div>
 
             <div className="contact-links">
+              <Magnetic
+                className="btn btn-ghost btn-sm"
+                href={img(PROFILE.cv)}
+                download="Nader_Sameer_Flutter_CV.pdf"
+                cursor="CV"
+              >
+                Download CV ↓
+              </Magnetic>
               <Magnetic className="btn btn-ghost btn-sm" href={PROFILE.whatsapp} external cursor="CHAT">
                 WhatsApp · {PROFILE.phone}
               </Magnetic>

@@ -30,6 +30,7 @@ export const PROFILE = {
   github: "https://github.com/NaderSameer33",
   linkedin: "https://linkedin.com/in/nader-sameer",
   photo: "optimized/me-cutout.webp",
+  cv: "cv/Nader_Sameer_Flutter_Cv.pdf",
 };
 
 export const STATS = [

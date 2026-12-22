@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { PROFILE } from "../data";
+import { img } from "../lib/img";
 import { scrollToId } from "../lib/scroll";
 
 const LINKS = [
@@ -64,9 +66,19 @@ export default function Navbar() {
             </a>
           ))}
         </nav>
-        <a href="#contact" onClick={go("contact")} className="btn btn-primary btn-sm" data-cursor="HIRE">
-          Hire me
-        </a>
+        <div className="nav-actions">
+          <a
+            href={img(PROFILE.cv)}
+            download="Nader_Sameer_Flutter_CV.pdf"
+            className="btn btn-ghost btn-sm"
+            data-cursor="CV"
+          >
+            CV ↓
+          </a>
+          <a href="#contact" onClick={go("contact")} className="btn btn-primary btn-sm" data-cursor="HIRE">
+            Hire me
+          </a>
+        </div>
       </motion.header>
     </>
   );

@@ -321,6 +321,12 @@ footer {
   z-index: 1;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 @media (max-width: 760px) {
   .nav-links {
     display: none;

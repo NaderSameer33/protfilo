@@ -8,10 +8,11 @@ type Props = {
   onClick?: () => void;
   cursor?: string;
   external?: boolean;
+  download?: string | boolean;
 };
 
 /** Button / link that is pulled towards the pointer. */
-export default function Magnetic({ children, className = "", href, onClick, cursor, external }: Props) {
+export default function Magnetic({ children, className = "", href, onClick, cursor, external, download }: Props) {
   const ref = useRef<HTMLElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -43,6 +44,7 @@ export default function Magnetic({ children, className = "", href, onClick, curs
         ref={ref as React.RefObject<HTMLAnchorElement>}
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(download !== undefined ? { download } : {})}
         onClick={onClick}
         {...shared}
       >

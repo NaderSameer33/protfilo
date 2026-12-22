@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import SkillOrbit from "./SkillOrbit";
 import Magnetic from "./Magnetic";
 import { PROFILE, STATS } from "../data";
+import { img } from "../lib/img";
 import { prefersReducedMotion, scrollToId } from "../lib/scroll";
 
 gsap.registerPlugin(useGSAP);
@@ -138,6 +139,14 @@ export default function Hero() {
                   strokeLinejoin="round"
                 />
               </svg>
+            </Magnetic>
+            <Magnetic
+              className="btn btn-ghost"
+              href={img(PROFILE.cv)}
+              download="Nader_Sameer_Flutter_CV.pdf"
+              cursor="CV"
+            >
+              Download CV ↓
             </Magnetic>
             <Magnetic className="btn btn-ghost" href={PROFILE.github} external cursor="GITHUB">
               GitHub ↗
