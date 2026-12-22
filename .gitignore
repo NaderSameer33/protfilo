@@ -4,6 +4,9 @@ node_modules/
 # Build output
 dist/
 
+# Local duplicate source folder (served copies live in images/certificates/)
+certifcate/
+
 # Environment variables
 .env
 .env.*

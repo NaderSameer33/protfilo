@@ -482,3 +482,79 @@ export const EXPERIENCE = [
     points: ["Faculty of Computers and Information, Mansoura, Egypt."],
   },
 ];
+
+export type CertificateItem = {
+  id: string;
+  title: string;
+  issuer: string;
+  instructor: string;
+  date: string;
+  hours: string;
+  topic: string;
+  accent: string;
+  verifyUrl: string;
+  pdf: string;
+};
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "UC-1bb8b440-62fc-4210-82ab-516f5dfe3a2e",
+    title: "Complete Flutter & Dart Development Course",
+    issuer: "Udemy",
+    instructor: "Tharwat Samy",
+    date: "July 2, 2025",
+    hours: "54h",
+    topic: "Core Flutter",
+    accent: "#47c5fb",
+    verifyUrl: "https://ude.my/UC-1bb8b440-62fc-4210-82ab-516f5dfe3a2e",
+    pdf: "certificates/UC-1bb8b440-62fc-4210-82ab-516f5dfe3a2e.pdf",
+  },
+  {
+    id: "UC-dc63d372-7ca4-4739-bc69-fd5d1203ebb1",
+    title: "Flutter Advanced Course: Bloc and MVVM Pattern",
+    issuer: "Udemy",
+    instructor: "Tharwat Samy",
+    date: "July 23, 2025",
+    hours: "16h",
+    topic: "Architecture",
+    accent: "#8b5cf6",
+    verifyUrl: "https://ude.my/UC-dc63d372-7ca4-4739-bc69-fd5d1203ebb1",
+    pdf: "certificates/UC-dc63d372-7ca4-4739-bc69-fd5d1203ebb1.pdf",
+  },
+  {
+    id: "UC-37f23f61-26a6-4c4c-ad0f-4c0e41e64747",
+    title: "Mastering Flutter: Responsive & Adaptive UI Design",
+    issuer: "Udemy",
+    instructor: "Tharwat Samy",
+    date: "Oct. 1, 2025",
+    hours: "14.5h",
+    topic: "Responsive UI",
+    accent: "#ec4899",
+    verifyUrl: "https://ude.my/UC-37f23f61-26a6-4c4c-ad0f-4c0e41e64747",
+    pdf: "certificates/UC-37f23f61-26a6-4c4c-ad0f-4c0e41e64747.pdf",
+  },
+  {
+    id: "UC-cc3b1997-be5f-4ca5-9b3d-21171d7e1de0",
+    title: "Flutter App Creation: Google Maps Integration Guide",
+    issuer: "Udemy",
+    instructor: "Tharwat Samy",
+    date: "March 13, 2026",
+    hours: "10h",
+    topic: "Google Maps",
+    accent: "#22c55e",
+    verifyUrl: "https://ude.my/UC-cc3b1997-be5f-4ca5-9b3d-21171d7e1de0",
+    pdf: "certificates/UC-cc3b1997-be5f-4ca5-9b3d-21171d7e1de0.pdf",
+  },
+  {
+    id: "UC-327b8274-a8be-4f24-8658-1065a5937599",
+    title: "Flutter Payment Integration: Stripe, PayPal & More!",
+    issuer: "Udemy",
+    instructor: "Tharwat Samy",
+    date: "Aug. 20, 2026",
+    hours: "8h",
+    topic: "Payments",
+    accent: "#f59e0b",
+    verifyUrl: "https://ude.my/UC-327b8274-a8be-4f24-8658-1065a5937599",
+    pdf: "certificates/UC-327b8274-a8be-4f24-8658-1065a5937599.pdf",
+  },
+];

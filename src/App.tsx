@@ -9,6 +9,7 @@ import Marquee from "./components/Marquee";
 const Projects = lazy(() => import("./components/Projects"));
 const Skills = lazy(() => import("./components/Skills"));
 const Experience = lazy(() => import("./components/Experience"));
+const Certificates = lazy(() => import("./components/Certificates"));
 const Contact = lazy(() => import("./components/Contact"));
 
 function SectionFallback() {
@@ -34,6 +35,9 @@ export default function App() {
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <Experience />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <Certificates />
         </Suspense>
       </main>
       <Suspense fallback={<SectionFallback />}>
