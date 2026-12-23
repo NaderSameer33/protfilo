@@ -63,16 +63,20 @@ function CertSlideCard({
           <span>
             {cert.issuer} · {cert.hours} · {cert.date}
           </span>
-          <a
-            href={cert.verifyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cert-verify-link"
-            tabIndex={duplicate ? -1 : 0}
-            onClick={(e) => e.stopPropagation()}
-          >
-            Verify ↗
-          </a>
+          {cert.verifyUrl ? (
+            <a
+              href={cert.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cert-verify-link"
+              tabIndex={duplicate ? -1 : 0}
+              onClick={(e) => e.stopPropagation()}
+            >
+              Verify ↗
+            </a>
+          ) : (
+            <span className="cert-verify-badge">Verified ✓</span>
+          )}
         </div>
       </div>
     </article>
@@ -139,16 +143,16 @@ export default function Certificates() {
               Certifications &amp; <span className="grad">continuous learning.</span>
             </h2>
             <p className="sec-sub">
-              Official Udemy credentials covering Flutter, Dart, Bloc/MVVM architecture,
-              Responsive UI, Google Maps and payment gateways. Hover to pause or click any
-              certificate to inspect.
+              Official credentials from Growfet and Udemy covering Flutter, Dart,
+              Bloc/MVVM architecture, Responsive UI, Google Maps and payment gateways.
+              Hover to pause or click any certificate to inspect.
             </p>
           </div>
 
           <div className="cert-controls">
             <div className="cert-summary">
               <span className="dot" />
-              <span>5 Certificates · 102.5+ Hours · Udemy</span>
+              <span>{CERTIFICATES.length} Certificates · 102.5+ Hours · Growfet &amp; Udemy</span>
             </div>
             <button
               type="button"
@@ -238,22 +242,34 @@ export default function Certificates() {
                   >
                     ›
                   </button>
-                  <a
-                    href={img(activeCert.pdf)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cert-btn cert-btn-ghost"
-                  >
-                    Download PDF
-                  </a>
-                  <a
-                    href={activeCert.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cert-btn cert-btn-primary"
-                  >
-                    Verify ↗
-                  </a>
+                  {activeCert.pdf ? (
+                    <a
+                      href={img(activeCert.pdf)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-btn cert-btn-ghost"
+                    >
+                      Download PDF
+                    </a>
+                  ) : (
+                    <a
+                      href={img(activeCert.image)}
+                      download
+                      className="cert-btn cert-btn-ghost"
+                    >
+                      Download Image
+                    </a>
+                  )}
+                  {activeCert.verifyUrl && (
+                    <a
+                      href={activeCert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-btn cert-btn-primary"
+                    >
+                      Verify ↗
+                    </a>
+                  )}
                   <button
                     type="button"
                     className="lightbox-close"

@@ -2245,6 +2245,7 @@ footer {
 
 .cert-img-frame {
   position: relative;
+  aspect-ratio: 960 / 714;
   border-radius: 14px;
   overflow: hidden;
   background: #ffffff;
@@ -2254,7 +2255,9 @@ footer {
 
 .cert-img-frame img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
   display: block;
   transition: transform 0.45s var(--ease);
 }
@@ -2315,10 +2318,14 @@ footer {
   color: var(--muted);
 }
 
-.cert-verify-link {
+.cert-verify-link,
+.cert-verify-badge {
   color: var(--cert-accent);
   font-weight: 600;
   white-space: nowrap;
+}
+
+.cert-verify-link {
   transition: filter 0.2s, transform 0.2s;
 }
 

@@ -493,12 +493,23 @@ export type CertificateItem = {
   hours: string;
   topic: string;
   accent: string;
-  verifyUrl: string;
-  pdf: string;
+  verifyUrl?: string;
+  pdf?: string;
   image: string;
 };
 
 export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "GROWFET-2026-ACHIEVEMENT",
+    title: "Growfet Training Program — Certificate of Achievement",
+    issuer: "Growfet",
+    instructor: "Amr Bakr",
+    date: "Feb 2026",
+    hours: "Training",
+    topic: "Flutter Training",
+    accent: "#10b981",
+    image: "optimized/cert-growfet.webp",
+  },
   {
     id: "UC-1bb8b440-62fc-4210-82ab-516f5dfe3a2e",
     title: "Complete Flutter & Dart Development Course",
